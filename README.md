@@ -1,16 +1,52 @@
-# React + Vite
+# Anvik Labs
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Single-page marketing site for Anvik Labs, built with React, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # start the dev server
+npm run lint     # run oxlint
+npm run build    # production build to dist/
+npm run preview  # preview the production build
+```
 
-## React Compiler
+Requires Node.js 26.x (declared in `package.json` and used by Vercel).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Deploying to Vercel
 
-## Expanding the Oxlint configuration
+The project is pre-configured for Vercel through `vercel.json`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Framework preset: Vite
+- Install command: `npm ci`
+- Build command: `npm run build`
+- Output directory: `dist`
+- SPA fallback rewrite to `/index.html`
+- Immutable long-term caching for hashed files in `/assets`
+- Basic security headers (`nosniff`, `SAMEORIGIN`, strict referrer policy, restricted device permissions)
+
+### Git integration (recommended)
+
+1. Push this repository to GitHub/GitLab/Bitbucket.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Keep the detected Vite settings (they match `vercel.json`) and deploy.
+4. Every push to `main` deploys to production; other branches get preview deployments.
+
+### Vercel CLI
+
+```bash
+npm install -g vercel
+vercel link      # link this folder to a Vercel project
+vercel           # preview deployment
+vercel --prod    # production deployment
+```
+
+## Launch placeholders
+
+These values are intentionally placeholders and need real details before a public launch:
+
+- Founder name/photo: `siteConfig.founder` in `src/lib/site.ts` and `public/ananya.jpg`
+- Booking email: `CALL_EMAIL` in `src/components/Booking.jsx` (`hello@example.com`)
+- Footer contact, social, Terms of Service, and Privacy Policy links in `src/components/SiteFooter.jsx`
+- Social profile URLs: `siteConfig.social` in `src/lib/site.ts` (currently `null`, so links are hidden)

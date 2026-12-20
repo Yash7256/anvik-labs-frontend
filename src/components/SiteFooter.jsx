@@ -5,7 +5,7 @@ const columnTitleClass = 'text-paragraph-md font-bold text-text-primary'
 
 export default function SiteFooter() {
   return (
-    <footer id="contact" className="px-1 pb-0">
+    <footer id="footer" className="px-1 pb-0">
       <div className="rounded-[2rem] border border-hairline bg-background p-6 shadow-card sm:p-10">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr] lg:gap-16">
           <div>
@@ -18,6 +18,9 @@ export default function SiteFooter() {
             <p className="mt-4 max-w-xl text-paragraph-sm text-text-secondary">
               Anvik Labs is a design and engineering studio. Design, development, SEO, AEO, GEO, and
               aftercare in one package.
+            </p>
+            <p className="mt-3 text-paragraph-sm font-medium text-text-secondary">
+              Remote-first, working with clients worldwide.
             </p>
           </div>
 
